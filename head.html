@@ -1,0 +1,733 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>head package &mdash; 클라우드 WE-MEET 2026-7-10 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=d921c3b4"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="worker package" href="worker.html" />
+    <link rel="prev" title="compile_proto module" href="compile_proto.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            클라우드 WE-MEET
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">WE-MEET</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="common.html">common package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compile_proto.html">compile_proto module</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">head package</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-head.cluster_manager">head.cluster_manager module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#head.cluster_manager.cleanup_zombie_containers"><code class="docutils literal notranslate"><span class="pre">cleanup_zombie_containers()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#head.cluster_manager.get_container_metrics"><code class="docutils literal notranslate"><span class="pre">get_container_metrics()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#head.cluster_manager.get_gpu_free_memory"><code class="docutils literal notranslate"><span class="pre">get_gpu_free_memory()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#head.cluster_manager.is_host_resource_sufficient"><code class="docutils literal notranslate"><span class="pre">is_host_resource_sufficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#head.cluster_manager.scale_in_specific_worker"><code class="docutils literal notranslate"><span class="pre">scale_in_specific_worker()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#head.cluster_manager.scale_out_worker"><code class="docutils literal notranslate"><span class="pre">scale_out_worker()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-head.dashboard">head.dashboard module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#head.dashboard.DashboardHTTPHandler"><code class="docutils literal notranslate"><span class="pre">DashboardHTTPHandler</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#head.dashboard.log_event"><code class="docutils literal notranslate"><span class="pre">log_event()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#head.dashboard.start_dashboard_server"><code class="docutils literal notranslate"><span class="pre">start_dashboard_server()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-head.head">head.head module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#head.head.BabyRayHeadServicer"><code class="docutils literal notranslate"><span class="pre">BabyRayHeadServicer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#head.head.get_dashboard_data"><code class="docutils literal notranslate"><span class="pre">get_dashboard_data()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#head.head.serve"><code class="docutils literal notranslate"><span class="pre">serve()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-head.q_learning">head.q_learning module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#head.q_learning.QLearningAgent"><code class="docutils literal notranslate"><span class="pre">QLearningAgent</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-head.scheduler">head.scheduler module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#head.scheduler.run_task_on_worker"><code class="docutils literal notranslate"><span class="pre">run_task_on_worker()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#head.scheduler.scheduler_loop"><code class="docutils literal notranslate"><span class="pre">scheduler_loop()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-head.state">head.state module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#head.state.DOCKER_CLIENT"><code class="docutils literal notranslate"><span class="pre">DOCKER_CLIENT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#head.state.completed_tasks_cache"><code class="docutils literal notranslate"><span class="pre">completed_tasks_cache</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#head.state.queue_lock"><code class="docutils literal notranslate"><span class="pre">queue_lock</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#head.state.registry_lock"><code class="docutils literal notranslate"><span class="pre">registry_lock</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#head.state.task_counter"><code class="docutils literal notranslate"><span class="pre">task_counter</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#head.state.task_queue"><code class="docutils literal notranslate"><span class="pre">task_queue</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#head.state.task_status"><code class="docutils literal notranslate"><span class="pre">task_status</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#head.state.virtual_budget"><code class="docutils literal notranslate"><span class="pre">virtual_budget</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#head.state.worker_registry"><code class="docutils literal notranslate"><span class="pre">worker_registry</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-head">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="worker.html">worker package</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">클라우드 WE-MEET</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">WE-MEET</a></li>
+      <li class="breadcrumb-item active">head package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/head.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="head-package">
+<h1>head package<a class="headerlink" href="#head-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-head.cluster_manager">
+<span id="head-cluster-manager-module"></span><h2>head.cluster_manager module<a class="headerlink" href="#module-head.cluster_manager" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="head.cluster_manager.cleanup_zombie_containers">
+<span class="sig-prename descclassname"><span class="pre">head.cluster_manager.</span></span><span class="sig-name descname"><span class="pre">cleanup_zombie_containers</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#head.cluster_manager.cleanup_zombie_containers" title="Link to this definition"></a></dt>
+<dd><p>[Docker SDK Startup Clean]
+Head 노드 기동 시, 호스트에 남겨진 이전 라이프사이클의
+동적 Spot 워커 컨테이너(babyray-worker-2-<em>, babyray-worker-3-</em>)들을 일괄 정리하여 자원을 회수합니다.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="head.cluster_manager.get_container_metrics">
+<span class="sig-prename descclassname"><span class="pre">head.cluster_manager.</span></span><span class="sig-name descname"><span class="pre">get_container_metrics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">container_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#head.cluster_manager.get_container_metrics" title="Link to this definition"></a></dt>
+<dd><p>[Docker SDK Resource Monitor API]
+Docker SDK 객체를 통해 해당 워커 컨테이너의 실시간 메모리/CPU 사용률 메트릭을 도출합니다.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>container_name</strong> (<em>str</em>) – Docker 컨테이너명.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>(cpu_percent (float), mem_percent (float)) 형식의 튜플 (실패 시 0.0, 0.0 반환).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="head.cluster_manager.get_gpu_free_memory">
+<span class="sig-prename descclassname"><span class="pre">head.cluster_manager.</span></span><span class="sig-name descname"><span class="pre">get_gpu_free_memory</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#head.cluster_manager.get_gpu_free_memory" title="Link to this definition"></a></dt>
+<dd><p>[Global Host Resource Manager]
+nvidia-smi 명령어를 호출하여 호스트 GPU의 가용 VRAM 용량(MiB)을 획득합니다.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>가용 GPU VRAM 용량 (MiB 단위, GPU 드라이버 미인식 시 -1 반환).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="head.cluster_manager.is_host_resource_sufficient">
+<span class="sig-prename descclassname"><span class="pre">head.cluster_manager.</span></span><span class="sig-name descname"><span class="pre">is_host_resource_sufficient</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#head.cluster_manager.is_host_resource_sufficient" title="Link to this definition"></a></dt>
+<dd><p>[Global Host Resource Manager]
+호스트 시스템의 실시간 물리 메모리 가용량을 점검하여 자원 임계치 안전 여부를 판정합니다.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>물리 가용 메모리가 2.0GB 이상인 경우 True, 미만인 경우 False.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="head.cluster_manager.scale_in_specific_worker">
+<span class="sig-prename descclassname"><span class="pre">head.cluster_manager.</span></span><span class="sig-name descname"><span class="pre">scale_in_specific_worker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#head.cluster_manager.scale_in_specific_worker" title="Link to this definition"></a></dt>
+<dd><p>[Docker SDK Container Stop/Remove API]
+GCS worker_registry에서 지정된 node_type 중 IDLE 상태인 워커를 선별하여 안전하게 종료 및 삭제합니다.
+- OOM 이상 징후(메모리 사용률 90% 이상)가 감지된 노드가 있을 경우 우선적으로 회수 후보로 삼습니다.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>node_type</strong> (<em>str</em>) – 감축 회수할 대상 워커 종류 (“spot_a” 등).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>회수 성공 시 True, IDLE 워커 부재 혹은 예외 발생 시 False.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="head.cluster_manager.scale_out_worker">
+<span class="sig-prename descclassname"><span class="pre">head.cluster_manager.</span></span><span class="sig-name descname"><span class="pre">scale_out_worker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_type</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#head.cluster_manager.scale_out_worker" title="Link to this definition"></a></dt>
+<dd><p>[Docker SDK Container Run API]
+Docker SDK를 사용하여 node_type에 기반한 신규 Spot 워커 노드를 동적으로 가동합니다.
+- cGroup 격리 제한(cpus, memory limit), 네트워크 자동 매핑 및 볼륨 마운트가 이식됩니다.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>node_type</strong> (<em>str</em>) – 가동할 노드 종류 (“spot_a” 등).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>컨테이너 생성 및 기동 성공 시 True, 실패 혹은 자원 가드 작동 시 False.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-head.dashboard">
+<span id="head-dashboard-module"></span><h2>head.dashboard module<a class="headerlink" href="#module-head.dashboard" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="head.dashboard.DashboardHTTPHandler">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">head.dashboard.</span></span><span class="sig-name descname"><span class="pre">DashboardHTTPHandler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_address</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">server</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#head.dashboard.DashboardHTTPHandler" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseHTTPRequestHandler</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="head.dashboard.DashboardHTTPHandler.do_GET">
+<span class="sig-name descname"><span class="pre">do_GET</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#head.dashboard.DashboardHTTPHandler.do_GET" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="head.dashboard.DashboardHTTPHandler.log_message">
+<span class="sig-name descname"><span class="pre">log_message</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">format</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#head.dashboard.DashboardHTTPHandler.log_message" title="Link to this definition"></a></dt>
+<dd><p>Log an arbitrary message.</p>
+<p>This is used by all other logging functions.  Override
+it if you have specific logging wishes.</p>
+<p>The first argument, FORMAT, is a format string for the
+message to be logged.  If the format string contains
+any % escapes requiring parameters, they should be
+specified as subsequent arguments (it’s just like
+printf!).</p>
+<p>The client ip and current date/time are prefixed to
+every message.</p>
+<p>Unicode control characters are replaced with escaped hex
+before writing the output to stderr.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="head.dashboard.log_event">
+<span class="sig-prename descclassname"><span class="pre">head.dashboard.</span></span><span class="sig-name descname"><span class="pre">log_event</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#head.dashboard.log_event" title="Link to this definition"></a></dt>
+<dd><p>콘솔 출력과 동시에 대시보드 실시간 로그에 이벤트를 적재합니다.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="head.dashboard.start_dashboard_server">
+<span class="sig-prename descclassname"><span class="pre">head.dashboard.</span></span><span class="sig-name descname"><span class="pre">start_dashboard_server</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8080</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_callback</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#head.dashboard.start_dashboard_server" title="Link to this definition"></a></dt>
+<dd><p>백그라운드 스레드에서 대시보드 HTTP 서버를 기동합니다.</p>
+</dd></dl>
+
+</section>
+<section id="module-head.head">
+<span id="head-head-module"></span><h2>head.head module<a class="headerlink" href="#module-head.head" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="head.head.BabyRayHeadServicer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">head.head.</span></span><span class="sig-name descname"><span class="pre">BabyRayHeadServicer</span></span><a class="headerlink" href="#head.head.BabyRayHeadServicer" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BabyRayServiceServicer</span></code></p>
+<p>Baby Ray Head Node의 gRPC 서비스 처리를 전담하는 서비서 클래스입니다.
+GCS(Global Control Store) 역할을 하는 state.worker_registry를 갱신 및 조회합니다.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="head.head.BabyRayHeadServicer.DeregisterWorker">
+<span class="sig-name descname"><span class="pre">DeregisterWorker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#head.head.BabyRayHeadServicer.DeregisterWorker" title="Link to this definition"></a></dt>
+<dd><p>워커 노드가 퇴장할 때 GCS의 레지스트리에서 해당 워커 정보를 삭제합니다.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> (<em>DeregisterRequest</em>) – 퇴장할 워커 식별자가 포함된 요청 메시지.</p></li>
+<li><p><strong>context</strong> (<em>grpc.ServicerContext</em>) – gRPC 서비스 컨텍스트.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>해제 성공 여부 및 결과 메시지.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>DeregisterResponse</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="head.head.BabyRayHeadServicer.RegisterWorker">
+<span class="sig-name descname"><span class="pre">RegisterWorker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#head.head.BabyRayHeadServicer.RegisterWorker" title="Link to this definition"></a></dt>
+<dd><p>워커 노드를 클러스터 및 GCS에 신규 등록합니다.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> (<em>RegisterRequest</em>) – 워커 ID, 노드 타입 및 포트 번호가 담긴 요청 메시지.</p></li>
+<li><p><strong>context</strong> (<em>grpc.ServicerContext</em>) – gRPC 서비스 컨텍스트.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>등록 성공 여부 및 결과 메시지.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>RegisterResponse</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="head.head.BabyRayHeadServicer.SendHeartbeat">
+<span class="sig-name descname"><span class="pre">SendHeartbeat</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#head.head.BabyRayHeadServicer.SendHeartbeat" title="Link to this definition"></a></dt>
+<dd><p>워커로부터 실시간 자원 상태 및 생존 신고(Heartbeat)를 받아 GCS를 업데이트합니다.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> (<em>HeartbeatRequest</em>) – 워커 ID 및 CPU, 메모리 자원 사용량 요청 메시지.</p></li>
+<li><p><strong>context</strong> (<em>grpc.ServicerContext</em>) – gRPC 서비스 컨텍스트.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>수신 응답(Ack) 메시지.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>HeartbeatResponse</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="head.head.get_dashboard_data">
+<span class="sig-prename descclassname"><span class="pre">head.head.</span></span><span class="sig-name descname"><span class="pre">get_dashboard_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#head.head.get_dashboard_data" title="Link to this definition"></a></dt>
+<dd><p>대시보드 HTTP API 조회를 위해 GCS 상태 데이터 스냅샷을 딕셔너리로 반환합니다.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>가상 예산, 워커 목록, 대기열, 호스트 CPU/메모리, GPU 가용 VRAM 정보가 포함된 딕셔너리.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="head.head.serve">
+<span class="sig-prename descclassname"><span class="pre">head.head.</span></span><span class="sig-name descname"><span class="pre">serve</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#head.head.serve" title="Link to this definition"></a></dt>
+<dd><p>Head Node 메인 서비스 데몬을 구동합니다.
+좀비 컨테이너 소거 비동기 스레드, 대시보드 웹 서버, gRPC 서버, Q-Learning 백그라운드 스케줄러 루프를 초기화합니다.</p>
+</dd></dl>
+
+</section>
+<section id="module-head.q_learning">
+<span id="head-q-learning-module"></span><h2>head.q_learning module<a class="headerlink" href="#module-head.q_learning" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="head.q_learning.QLearningAgent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">head.q_learning.</span></span><span class="sig-name descname"><span class="pre">QLearningAgent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cost_model_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q_table_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'q_table.json'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_min</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decay_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.995</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#head.q_learning.QLearningAgent" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>대기 태스크 큐 상태, 활성 노드 풀 상황, 잔여 가상 예산을 기반으로
+가장 비용 효율적이면서도 마감 시한(Deadline)을 지킬 수 있는 스케줄링 행동을 학습하는 에이전트.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="head.q_learning.QLearningAgent.alpha">
+<span class="sig-name descname"><span class="pre">alpha</span></span><a class="headerlink" href="#head.q_learning.QLearningAgent.alpha" title="Link to this definition"></a></dt>
+<dd><p>학습률 (Learning Rate).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="head.q_learning.QLearningAgent.gamma">
+<span class="sig-name descname"><span class="pre">gamma</span></span><a class="headerlink" href="#head.q_learning.QLearningAgent.gamma" title="Link to this definition"></a></dt>
+<dd><p>미래 보상 할인율 (Discount Factor).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="head.q_learning.QLearningAgent.epsilon">
+<span class="sig-name descname"><span class="pre">epsilon</span></span><a class="headerlink" href="#head.q_learning.QLearningAgent.epsilon" title="Link to this definition"></a></dt>
+<dd><p>현재 탐험율 (Exploration Rate).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="head.q_learning.QLearningAgent.epsilon_min">
+<span class="sig-name descname"><span class="pre">epsilon_min</span></span><a class="headerlink" href="#head.q_learning.QLearningAgent.epsilon_min" title="Link to this definition"></a></dt>
+<dd><p>최소 탐험율 (Exploration Limit).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="head.q_learning.QLearningAgent.decay_rate">
+<span class="sig-name descname"><span class="pre">decay_rate</span></span><a class="headerlink" href="#head.q_learning.QLearningAgent.decay_rate" title="Link to this definition"></a></dt>
+<dd><p>탐험율 감쇄율 (Decay rate per update step).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="head.q_learning.QLearningAgent.q_table_path">
+<span class="sig-name descname"><span class="pre">q_table_path</span></span><a class="headerlink" href="#head.q_learning.QLearningAgent.q_table_path" title="Link to this definition"></a></dt>
+<dd><p>Q-Table 저장 파일 경로.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="head.q_learning.QLearningAgent.q_table">
+<span class="sig-name descname"><span class="pre">q_table</span></span><a class="headerlink" href="#head.q_learning.QLearningAgent.q_table" title="Link to this definition"></a></dt>
+<dd><p>상태-행동 Q-Value 매핑 테이블.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="head.q_learning.QLearningAgent.nodes_config">
+<span class="sig-name descname"><span class="pre">nodes_config</span></span><a class="headerlink" href="#head.q_learning.QLearningAgent.nodes_config" title="Link to this definition"></a></dt>
+<dd><p>비용 모델 및 성능 격차 설정 딕셔너리.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="head.q_learning.QLearningAgent.actions">
+<span class="sig-name descname"><span class="pre">actions</span></span><a class="headerlink" href="#head.q_learning.QLearningAgent.actions" title="Link to this definition"></a></dt>
+<dd><p>가용한 행동 공간 리스트.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="head.q_learning.QLearningAgent.calculate_reward">
+<span class="sig-name descname"><span class="pre">calculate_reward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">success</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">execution_time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">worker_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay_time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deadline_exceeded</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#head.q_learning.QLearningAgent.calculate_reward" title="Link to this definition"></a></dt>
+<dd><p>보상 함수(Reward Function) 수식 모델 구현.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>success</strong> (<em>bool</em>) – 태스크 실행 성공 완료 여부.</p></li>
+<li><p><strong>execution_time</strong> (<em>float</em>) – 실제 연산 수행 소요 시간.</p></li>
+<li><p><strong>worker_type</strong> (<em>str</em>) – 연산에 사용된 워커 타입 (“on_demand” / “spot_a”).</p></li>
+<li><p><strong>delay_time</strong> (<em>float</em>) – SLA 마감 기한 초과 지연 시간.</p></li>
+<li><p><strong>deadline_exceeded</strong> (<em>bool</em>) – SLA 데드라인 초과 여부.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>산출된 보상(Reward) 스칼라 값.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="head.q_learning.QLearningAgent.choose_action">
+<span class="sig-name descname"><span class="pre">choose_action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">available_actions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#head.q_learning.QLearningAgent.choose_action" title="Link to this definition"></a></dt>
+<dd><p>Epsilon-Greedy 탐색 정책을 활용하여 행동을 선정합니다.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>state</strong> (<em>tuple</em>) – 현재 환경의 상태 튜플.</p></li>
+<li><p><strong>available_actions</strong> (<em>list</em><em>, </em><em>optional</em>) – 현재 시점에 가용한 행동 공간 목록. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>결정된 행동 정수 ID.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="head.q_learning.QLearningAgent.get_q_value">
+<span class="sig-name descname"><span class="pre">get_q_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#head.q_learning.QLearningAgent.get_q_value" title="Link to this definition"></a></dt>
+<dd><p>특정 상태와 행동에 매핑된 Q-값을 반환합니다.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>state</strong> (<em>tuple</em>) – 조회 대상 상태 튜플.</p></li>
+<li><p><strong>action</strong> (<em>int</em>) – 조회 대상 행동 정수 ID.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Q-Table 상에 기록된 Q-Value (미등장 상태인 경우 0.0으로 신규 생성).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="head.q_learning.QLearningAgent.load_q_table">
+<span class="sig-name descname"><span class="pre">load_q_table</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#head.q_learning.QLearningAgent.load_q_table" title="Link to this definition"></a></dt>
+<dd><p>로컬 저장소로부터 기존에 학습되어 저장된 Q-Table을 불러옵니다.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="head.q_learning.QLearningAgent.save_q_table">
+<span class="sig-name descname"><span class="pre">save_q_table</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#head.q_learning.QLearningAgent.save_q_table" title="Link to this definition"></a></dt>
+<dd><p>학습된 Q-Table 데이터를 로컬 JSON 파일로 영구 보존합니다.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="head.q_learning.QLearningAgent.update_q_value">
+<span class="sig-name descname"><span class="pre">update_q_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_available_actions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#head.q_learning.QLearningAgent.update_q_value" title="Link to this definition"></a></dt>
+<dd><p>Q-Learning 학습 핵심 갱신 알고리즘 (Bellman Equation 적용) 및 Epsilon 감쇄를 연동합니다.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>state</strong> (<em>tuple</em>) – 이전 상태 튜플.</p></li>
+<li><p><strong>action</strong> (<em>int</em>) – 이전 행동 ID.</p></li>
+<li><p><strong>reward</strong> (<em>float</em>) – 획득한 보상값.</p></li>
+<li><p><strong>next_state</strong> (<em>tuple</em>) – 전이된 다음 상태 튜플.</p></li>
+<li><p><strong>next_available_actions</strong> (<em>list</em><em>, </em><em>optional</em>) – 다음 상태에서 가용한 행동 리스트. Defaults to None.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-head.scheduler">
+<span id="head-scheduler-module"></span><h2>head.scheduler module<a class="headerlink" href="#module-head.scheduler" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="head.scheduler.run_task_on_worker">
+<span class="sig-prename descclassname"><span class="pre">head.scheduler.</span></span><span class="sig-name descname"><span class="pre">run_task_on_worker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">worker_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">worker_info</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#head.scheduler.run_task_on_worker" title="Link to this definition"></a></dt>
+<dd><p>[Task 실행 및 강화학습 피드백 스레드]
+특정 워커에 작업을 할당하여 gRPC로 실행 지시를 내리고 완료 모니터링 후 보상(Reward)을 계산하여 Q-Table을 갱신합니다.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>worker_id</strong> (<em>str</em>) – 작업을 배정할 대상 워커 식별자 ID.</p></li>
+<li><p><strong>worker_info</strong> (<em>dict</em>) – 대상 워커의 GCS IP/포트/타입 등의 정보 딕셔너리.</p></li>
+<li><p><strong>task</strong> (<em>dict</em>) – 실행할 태스크 정보 (task_id, model_type, epochs, deadline 등).</p></li>
+<li><p><strong>state</strong> (<em>tuple</em>) – 스케줄링 당시의 환경 상태 (q_len, active_bitmap, budget_level).</p></li>
+<li><p><strong>action</strong> (<em>int</em>) – 스케줄러가 결정했던 행동 ID.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="head.scheduler.scheduler_loop">
+<span class="sig-prename descclassname"><span class="pre">head.scheduler.</span></span><span class="sig-name descname"><span class="pre">scheduler_loop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#head.scheduler.scheduler_loop" title="Link to this definition"></a></dt>
+<dd><p>[백그라운드 Q-Learning 의사결정 스케줄러 핵심 루프]
+1초 주기로 돌면서 DEAD 노드를 검출 및 회수하고, 주기적인 가상 태스크를 생성하며,
+Q-Learning 정책(Epsilon-Greedy 및 Action Masking)에 따라 작업을 가용 워커에 다중 분배(Multi-Dispatch)합니다.</p>
+</dd></dl>
+
+</section>
+<section id="module-head.state">
+<span id="head-state-module"></span><h2>head.state module<a class="headerlink" href="#module-head.state" title="Link to this heading"></a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="head.state.DOCKER_CLIENT">
+<span class="sig-prename descclassname"><span class="pre">head.state.</span></span><span class="sig-name descname"><span class="pre">DOCKER_CLIENT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#head.state.DOCKER_CLIENT" title="Link to this definition"></a></dt>
+<dd><p>도커 컨테이너를 직접 조작하기 위한 SDK 클라이언트 인스턴스.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>docker.DockerClient</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="head.state.completed_tasks_cache">
+<span class="sig-prename descclassname"><span class="pre">head.state.</span></span><span class="sig-name descname"><span class="pre">completed_tasks_cache</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#head.state.completed_tasks_cache" title="Link to this definition"></a></dt>
+<dd><p>완료된 태스크 ID별 결과물 캐시 여부 (True/False) 관리 레포지토리.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="head.state.queue_lock">
+<span class="sig-prename descclassname"><span class="pre">head.state.</span></span><span class="sig-name descname"><span class="pre">queue_lock</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;unlocked</span> <span class="pre">_thread.lock</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#head.state.queue_lock" title="Link to this definition"></a></dt>
+<dd><p>task_queue 접근을 제어하기 위한 뮤텍스 락.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>threading.Lock</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="head.state.registry_lock">
+<span class="sig-prename descclassname"><span class="pre">head.state.</span></span><span class="sig-name descname"><span class="pre">registry_lock</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;unlocked</span> <span class="pre">_thread.lock</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#head.state.registry_lock" title="Link to this definition"></a></dt>
+<dd><p>worker_registry의 스레드 안전성을 확보하기 위한 뮤텍스 락.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>threading.Lock</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="head.state.task_counter">
+<span class="sig-prename descclassname"><span class="pre">head.state.</span></span><span class="sig-name descname"><span class="pre">task_counter</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#head.state.task_counter" title="Link to this definition"></a></dt>
+<dd><p>고유 태스크 식별 번호 발급을 위한 전역 카운터.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="head.state.task_queue">
+<span class="sig-prename descclassname"><span class="pre">head.state.</span></span><span class="sig-name descname"><span class="pre">task_queue</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></span><a class="headerlink" href="#head.state.task_queue" title="Link to this definition"></a></dt>
+<dd><p>스케줄링을 대기하는 태스크 리스트.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="head.state.task_status">
+<span class="sig-prename descclassname"><span class="pre">head.state.</span></span><span class="sig-name descname"><span class="pre">task_status</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#head.state.task_status" title="Link to this definition"></a></dt>
+<dd><p>태스크 ID별 현재 상태 (“PENDING”, “RUNNING”, “SUCCESS”, “FAILED”) 관리 GCS 레포지토리.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="head.state.virtual_budget">
+<span class="sig-prename descclassname"><span class="pre">head.state.</span></span><span class="sig-name descname"><span class="pre">virtual_budget</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">100.0</span></span><a class="headerlink" href="#head.state.virtual_budget" title="Link to this definition"></a></dt>
+<dd><p>현재 사용 가능한 가상 잔여 예산 ($).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="head.state.worker_registry">
+<span class="sig-prename descclassname"><span class="pre">head.state.</span></span><span class="sig-name descname"><span class="pre">worker_registry</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#head.state.worker_registry" title="Link to this definition"></a></dt>
+<dd><p>활성 워커들의 상세 상태 정보를 저장하는 글로벌 Control Store 맵.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-head">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-head" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="compile_proto.html" class="btn btn-neutral float-left" title="compile_proto module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="worker.html" class="btn btn-neutral float-right" title="worker package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, 성시준.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
